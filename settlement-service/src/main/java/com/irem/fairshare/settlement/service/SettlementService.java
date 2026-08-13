@@ -91,8 +91,8 @@ public class SettlementService {
         settlementRepository.save(settlement);
 
         writeOutbox("SettlementRejected", new SettlementRejected(
-                settlement.getId(), settlement.getGroupId(), rejectedByUserId,
-                reason, settlement.getRespondedAt()));
+                settlement.getId(), settlement.getGroupId(), settlement.getFromUserId(),
+                rejectedByUserId, reason, settlement.getRespondedAt()));
 
         return SettlementResponse.from(settlement);
     }

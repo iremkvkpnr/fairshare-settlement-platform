@@ -46,7 +46,8 @@ public class SettlementExpiryJob {
         for (Settlement s : stale) {
             s.expire();
             settlementRepository.save(s);
-            writeOutbox(new SettlementExpired(s.getId(), s.getGroupId(), Instant.now()));
+            writeOutbox(new SettlementExpired(s.getId(), s.getGroupId(),
+                    s.getFromUserId(), s.getToUserId(), Instant.now()));
         }
         log.info("Expired {} stale settlement(s)", stale.size());
     }
