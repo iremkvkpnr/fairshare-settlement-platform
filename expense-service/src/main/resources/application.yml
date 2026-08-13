@@ -37,6 +37,7 @@ spring:
 
 fairshare:
   seed-demo-data: ${SEED_DEMO_DATA:true}
+  optimization-service-url: ${OPTIMIZATION_SERVICE_URL:http://localhost:8083}
 
 springdoc:
   swagger-ui:

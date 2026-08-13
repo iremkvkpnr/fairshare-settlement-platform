@@ -22,6 +22,7 @@
         <module>common-events</module>
         <module>expense-service</module>
         <module>settlement-service</module>
+        <module>optimization-service</module>
     </modules>
 
     <properties>
