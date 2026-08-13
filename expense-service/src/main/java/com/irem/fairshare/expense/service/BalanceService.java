@@ -10,6 +10,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -69,10 +70,9 @@ public class BalanceService {
     @Cacheable(value = RedisConfig.CACHE_BALANCES, key = "#groupId")
     @Transactional(readOnly = true)
     public List<BalanceResponse> getNetBalances(UUID groupId) {
-        return balanceRepository.findByGroupId(groupId).stream()
-                .filter(b -> b.getAmount().signum() > 0)
-                .map(b -> new BalanceResponse(b.getFromUserId(), b.getToUserId(), b.getAmount()))
-                .toList();
+        // Concrete ArrayList so the Redis JSON serializer can round-trip it (immutable
+        // List implementations are not instantiable on cache read).
+        return new ArrayList<>(getNetBalancesUncached(groupId));
     }
 
     @Transactional(readOnly = true)

@@ -18,9 +18,10 @@ public class JacksonConfig {
     }
 
     @Bean
-    ObjectMapper objectMapper(Jackson2ObjectMapperBuilderCustomizer customizer) {
-        Jackson2ObjectMapperBuilder builder = new Jackson2ObjectMapperBuilder();
-        customizer.customize(builder);
-        return builder.build();
+    ObjectMapper objectMapper() {
+        return Jackson2ObjectMapperBuilder.json()
+                .modules(new JavaTimeModule())
+                .featuresToDisable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS)
+                .build();
     }
 }

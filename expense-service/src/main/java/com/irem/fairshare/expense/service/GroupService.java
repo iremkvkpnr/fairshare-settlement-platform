@@ -15,6 +15,7 @@ import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -68,9 +69,10 @@ public class GroupService {
     @Cacheable(value = RedisConfig.CACHE_MEMBERS, key = "#groupId")
     @Transactional(readOnly = true)
     public List<MemberResponse> listMembers(UUID groupId) {
-        return memberRepository.findByGroupId(groupId).stream()
+        // Concrete ArrayList so the cached value round-trips through the Redis serializer.
+        return new ArrayList<>(memberRepository.findByGroupId(groupId).stream()
                 .map(MemberResponse::from)
-                .toList();
+                .toList());
     }
 
     public Group requireGroup(UUID groupId) {
