@@ -1,5 +1,5 @@
-# FairShare — Phase 1 stack: Kafka (KRaft), expense-postgres, Redis, expense-service.
-# Later phases append settlement/optimization/notification services and their databases.
+# FairShare stack. Kafka (KRaft) + per-service Postgres + Redis + microservices.
+# Brought up incrementally per development phase.
 services:
   kafka:
     image: apache/kafka:3.8.0
@@ -35,6 +35,20 @@ services:
       timeout: 3s
       retries: 10
 
+  settlement-postgres:
+    image: postgres:16
+    container_name: settlement-postgres
+    environment:
+      POSTGRES_DB: settlements
+      POSTGRES_USER: settlements
+      POSTGRES_PASSWORD: settlements
+    ports: ["5433:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U settlements"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
   redis:
     image: redis:7
     container_name: redis
@@ -64,3 +78,20 @@ services:
       KAFKA_BOOTSTRAP: kafka:9092
       REDIS_HOST: redis
     ports: ["8081:8081"]
+
+  settlement-service:
+    build:
+      context: .
+      dockerfile: settlement-service/Dockerfile
+    container_name: settlement-service
+    depends_on:
+      settlement-postgres:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+    environment:
+      SETTLEMENT_DB_URL: jdbc:postgresql://settlement-postgres:5432/settlements
+      SETTLEMENT_DB_USER: settlements
+      SETTLEMENT_DB_PASSWORD: settlements
+      KAFKA_BOOTSTRAP: kafka:9092
+    ports: ["8082:8082"]
