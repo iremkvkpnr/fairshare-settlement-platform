@@ -69,9 +69,10 @@ flowchart LR
 | `settlement-service` | 8082 | Settlement saga, state machine, expiry job | PostgreSQL |
 | `optimization-service` | 8083 | Minimum-transfer optimization (OR-Tools CP-SAT) | stateless |
 | `notification-service` | 8084 | Event-driven notifications, reminder cascade | PostgreSQL |
+| `frontend` | 3000 | Next.js web UI — dashboard, expense tracking, settlement flow | — |
 
 **Tech:** Java 21 · Spring Boot 3.3 · Apache Kafka · PostgreSQL 16 · Redis 7 · OR-Tools ·
-Flyway · Maven multi-module · JUnit 5 · Testcontainers · Docker Compose.
+Next.js 15 · Tailwind CSS · shadcn/ui · Flyway · Maven multi-module · JUnit 5 · Testcontainers · Docker Compose.
 
 ---
 
@@ -247,6 +248,7 @@ fairshare-platform/
 ├── settlement-service/     # settlement saga, state machine, expiry job
 ├── optimization-service/   # OR-Tools CP-SAT minimum-transfer solver
 ├── notification-service/   # event fan-out, reminder cascade
+├── frontend/               # Next.js 15 + Tailwind + shadcn/ui web app
 ├── docker-compose.yml
 ├── load/                   # k6 load test
 └── docs/                   # optimization deep-dive
