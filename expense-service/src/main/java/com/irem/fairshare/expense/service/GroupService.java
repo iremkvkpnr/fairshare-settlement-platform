@@ -75,6 +75,13 @@ public class GroupService {
                 .toList());
     }
 
+    @Transactional(readOnly = true)
+    public List<GroupResponse> listGroups() {
+        return new ArrayList<>(groupRepository.findAll().stream()
+                .map(g -> GroupResponse.from(g, listMembers(g.getId())))
+                .toList());
+    }
+
     public Group requireGroup(UUID groupId) {
         return groupRepository.findById(groupId)
                 .orElseThrow(() -> new NotFoundException("group " + groupId + " not found"));

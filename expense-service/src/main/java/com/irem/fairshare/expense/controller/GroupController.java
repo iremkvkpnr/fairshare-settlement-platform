@@ -30,6 +30,11 @@ public class GroupController {
         this.groupService = groupService;
     }
 
+    @GetMapping
+    public List<GroupResponse> list() {
+        return groupService.listGroups();
+    }
+
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public GroupResponse create(@Valid @RequestBody CreateGroupRequest request) {

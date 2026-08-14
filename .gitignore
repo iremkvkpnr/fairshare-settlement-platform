@@ -38,3 +38,11 @@ replay_pid*
 # Local env
 *.local
 .env
+
+# Node / Next.js
+node_modules/
+frontend/.next/
+frontend/out/
+
+# Claude
+.claude/
